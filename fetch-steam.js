@@ -11,8 +11,9 @@ const CACHE_FILE = path.join(DATA_DIR, 'cache.json');
 const OUT_FILE = path.join(DATA_DIR, 'library.json');
 const GENRE_PER_RUN = 250; // 每次最多补 250 个游戏的类型，多跑几次就补齐
 fs.mkdirSync(DATA_DIR, { recursive: true });
-let cache = { ach: {}, genres: {} };
+let cache = { ach: {}, genres: {}, price: {} };
 try { cache = JSON.parse(fs.readFileSync(CACHE_FILE, 'utf8')); } catch {}
+cache.price = cache.price || {};
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const api = (p) => `https://api.steampowered.com/${p}${p.includes('?') ? '&' : '?'}key=${KEY}`;
@@ -65,14 +66,16 @@ async function pool(items, limit, worker) {
     } catch {}
   });
 
-  const needGenre = owned.filter((g) => !cache.genres[g.appid]).sort((a, b) => b.playtime_forever - a.playtime_forever).slice(0, GENRE_PER_RUN);
+  const needGenre = owned.filter((g) => !cache.genres[g.appid] || cache.price[g.appid] === undefined).sort((a, b) => b.playtime_forever - a.playtime_forever).slice(0, GENRE_PER_RUN);
   console.log(`本次补充类型：${needGenre.length}`);
   for (const g of needGenre) {
     try {
-      const { status, json } = await get(`https://store.steampowered.com/api/appdetails?appids=${g.appid}&filters=genres&l=english`);
+      const { status, json } = await get(`https://store.steampowered.com/api/appdetails?appids=${g.appid}&filters=genres,price_overview&cc=my&l=english`);
       if (status === 403 || status === 429) { console.log('商店限速，本次先到这里'); break; }
       const d = json?.[g.appid];
       cache.genres[g.appid] = d?.success && d.data?.genres ? d.data.genres.map((x) => x.description) : [];
+      // 价格：原价（马币）。免费或没有价格信息 = 0；商店查不到（已下架等）= null
+      cache.price[g.appid] = d?.success ? (d.data?.price_overview ? d.data.price_overview.initial / 100 : 0) : null;
     } catch {}
     await sleep(1600);
   }
@@ -83,7 +86,8 @@ async function pool(items, limit, worker) {
     img: `https://cdn.cloudflare.steamstatic.com/steam/apps/${g.appid}/header.jpg`,
     ach: cache.ach[g.appid] ? { total: cache.ach[g.appid].total, achieved: cache.ach[g.appid].achieved } : null,
     genres: cache.genres[g.appid] || null,
+    price: cache.price[g.appid] ?? null,
   }));
-  fs.writeFileSync(OUT_FILE, JSON.stringify({ updatedAt: Date.now(), profile, games }));
+  fs.writeFileSync(OUT_FILE, JSON.stringify({ updatedAt: Date.now(), profile, currency: 'MYR', games }));
   console.log('完成');
 })().catch((e) => { console.error(e.message); process.exit(1); });
