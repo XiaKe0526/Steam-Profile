@@ -1,0 +1,501 @@
+{
+ "exportedAt": 1796122484651,
+ "rows": [
+  {
+   "date": "2026 年 10 月 23 日",
+   "items": "影之刃零",
+   "type": "购买 RM10.04 钱包 RM178.96 Touch 'n Go",
+   "total": "RM189.00",
+   "wallet": "-RM10.04",
+   "refunded": false
+  },
+  {
+   "date": "2026 年 9 月 4 日",
+   "items": "FINAL FANTASY VII REVELATION 退款",
+   "type": "退款 RM10.04 钱包 RM288.96 Touch 'n Go",
+   "total": "RM299.00",
+   "wallet": "+RM10.04",
+   "refunded": false
+  },
+  {
+   "date": "2026 年 9 月 4 日",
+   "items": "FINAL FANTASY VII REBIRTH FINAL FANTASY VII REMAKE INTERGRADE",
+   "type": "购买 Touch 'n Go",
+   "total": "RM60.00",
+   "wallet": "",
+   "refunded": false
+  },
+  {
+   "date": "2026 年 9 月 4 日",
+   "items": "FINAL FANTASY VII REVELATION",
+   "type": "购买 RM10.04 钱包 RM288.96 Touch 'n Go",
+   "total": "RM299.00",
+   "wallet": "-RM10.04",
+   "refunded": false
+  },
+  {
+   "date": "2026 年 7 月 19 日",
+   "items": "Steam 社区市场",
+   "type": "市场交易 钱包",
+   "total": "RM4.96",
+   "wallet": "-RM4.96",
+   "refunded": false
+  },
+  {
+   "date": "2026 年 7 月 19 日",
+   "items": "已购买 RM15.00 钱包资金",
+   "type": "购买 Touch 'n Go",
+   "total": "RM15.00",
+   "wallet": "+RM15.00",
+   "refunded": false
+  },
+  {
+   "date": "2026 年 7 月 17 日",
+   "items": "City Lights Love Bites Season 0 [Pilot Season] 爱欲之都 第一季 - 再启",
+   "type": "购买 Touch 'n Go",
+   "total": "RM13.45",
+   "wallet": "",
+   "refunded": false
+  },
+  {
+   "date": "2026 年 6 月 12 日",
+   "items": "Sifu",
+   "type": "购买 Touch 'n Go",
+   "total": "RM17.12",
+   "wallet": "",
+   "refunded": false
+  },
+  {
+   "date": "2026 年 5 月 21 日",
+   "items": "极限竞速：地平线 6",
+   "type": "购买 Touch 'n Go",
+   "total": "RM299.00",
+   "wallet": "",
+   "refunded": false
+  },
+  {
+   "date": "2026 年 5 月 12 日",
+   "items": "Devil May Cry 5 + Vergil",
+   "type": "购买 Touch 'n Go",
+   "total": "RM15.28",
+   "wallet": "",
+   "refunded": false
+  },
+  {
+   "date": "2026 年 3 月 21 日",
+   "items": "《使命召唤®：现代战争®》标准版",
+   "type": "购买 RM15.00 钱包 RM13.50 Touch 'n Go",
+   "total": "RM28.50",
+   "wallet": "-RM15.00",
+   "refunded": false
+  },
+  {
+   "date": "2026 年 3 月 20 日",
+   "items": "已购买 RM15.00 钱包资金",
+   "type": "购买 Touch 'n Go",
+   "total": "RM15.00",
+   "wallet": "+RM15.00",
+   "refunded": false
+  },
+  {
+   "date": "2025 年 12 月 26 日",
+   "items": "极限竞速 尊享版",
+   "type": "购买 Touch 'n Go",
+   "total": "RM164.50",
+   "wallet": "",
+   "refunded": false
+  },
+  {
+   "date": "2025 年 12 月 1 日",
+   "items": "Detroit: Become Human 退款",
+   "type": "退款 Touch 'n Go",
+   "total": "RM27.80",
+   "wallet": "",
+   "refunded": false
+  },
+  {
+   "date": "2025 年 11 月 28 日",
+   "items": "Detroit: Become Human",
+   "type": "购买 Touch 'n Go",
+   "total": "RM27.80",
+   "wallet": "",
+   "refunded": false
+  },
+  {
+   "date": "2025 年 10 月 29 日",
+   "items": "Hollow Knight",
+   "type": "购买 Touch 'n Go",
+   "total": "RM19.25",
+   "wallet": "",
+   "refunded": false
+  },
+  {
+   "date": "2025 年 10 月 22 日",
+   "items": "The Crew 2 - Standard Edition 《飙酷车神：轰鸣盛典》 退款",
+   "type": "退款 Touch 'n Go",
+   "total": "RM60.43",
+   "wallet": "",
+   "refunded": false
+  },
+  {
+   "date": "2025 年 10 月 21 日",
+   "items": "The Crew 2 - Standard Edition 《飙酷车神：轰鸣盛典》",
+   "type": "购买 Touch 'n Go",
+   "total": "RM60.43",
+   "wallet": "",
+   "refunded": false
+  },
+  {
+   "date": "2025 年 9 月 1 日",
+   "items": "战地风云™ 2042",
+   "type": "购买 Touch 'n Go",
+   "total": "RM9.95",
+   "wallet": "",
+   "refunded": false
+  },
+  {
+   "date": "2025 年 8 月 1 日",
+   "items": "Battlefield 4™ Premium Edition 退款",
+   "type": "退款 Touch 'n Go",
+   "total": "RM15.90",
+   "wallet": "",
+   "refunded": false
+  },
+  {
+   "date": "2025 年 7 月 31 日",
+   "items": "Battlefield 4™ Premium Edition",
+   "type": "购买 Touch 'n Go",
+   "total": "RM15.90",
+   "wallet": "",
+   "refunded": false
+  },
+  {
+   "date": "2025 年 6 月 22 日",
+   "items": "Titanfall® 2: Ultimate Edition",
+   "type": "购买 Touch 'n Go",
+   "total": "RM17.85",
+   "wallet": "",
+   "refunded": false
+  },
+  {
+   "date": "2025 年 5 月 11 日",
+   "items": "Zup! 2 退款",
+   "type": "退款 Touch 'n Go",
+   "total": "RM5.69",
+   "wallet": "",
+   "refunded": false
+  },
+  {
+   "date": "2025 年 5 月 11 日",
+   "items": "Zup! 2",
+   "type": "购买 Touch 'n Go",
+   "total": "RM5.69",
+   "wallet": "",
+   "refunded": false
+  },
+  {
+   "date": "2025 年 5 月 10 日",
+   "items": "Hentai Girl Linda",
+   "type": "购买 RM0.74 钱包 RM2.26 Touch 'n Go",
+   "total": "RM3.00",
+   "wallet": "-RM0.74",
+   "refunded": false
+  },
+  {
+   "date": "2025 年 5 月 2 日",
+   "items": "Steam 社区市场",
+   "type": "市场交易 钱包",
+   "total": "RM0.13 资金",
+   "wallet": "+RM0.13",
+   "refunded": false
+  },
+  {
+   "date": "2025 年 2 月 7 日",
+   "items": "Steam 社区市场",
+   "type": "市场交易 钱包",
+   "total": "RM0.11 资金",
+   "wallet": "+RM0.11",
+   "refunded": false
+  },
+  {
+   "date": "2024 年 12 月 25 日",
+   "items": "Steam 社区市场",
+   "type": "市场交易 钱包",
+   "total": "RM0.24 资金",
+   "wallet": "+RM0.24",
+   "refunded": false
+  },
+  {
+   "date": "2024 年 12 月 23 日",
+   "items": "Steam 社区市场",
+   "type": "3 市场交易 钱包",
+   "total": "RM0.58",
+   "wallet": "-RM0.58",
+   "refunded": false
+  },
+  {
+   "date": "2024 年 12 月 23 日",
+   "items": "Steam 社区市场",
+   "type": "市场交易 钱包",
+   "total": "RM0.79 资金",
+   "wallet": "+RM0.79",
+   "refunded": false
+  },
+  {
+   "date": "2024 年 12 月 4 日",
+   "items": "Steam 社区市场",
+   "type": "市场交易 钱包",
+   "total": "RM0.21",
+   "wallet": "-RM0.21",
+   "refunded": false
+  },
+  {
+   "date": "2024 年 12 月 4 日",
+   "items": "Steam 社区市场",
+   "type": "市场交易 钱包",
+   "total": "RM0.17 资金",
+   "wallet": "+RM0.17",
+   "refunded": false
+  },
+  {
+   "date": "2024 年 12 月 4 日",
+   "items": "Steam 社区市场",
+   "type": "86 市场交易 钱包",
+   "total": "RM15.56",
+   "wallet": "-RM15.56",
+   "refunded": false
+  },
+  {
+   "date": "2024 年 12 月 4 日",
+   "items": "已购买 RM15.00 钱包资金",
+   "type": "购买 Touch 'n Go",
+   "total": "RM15.00",
+   "wallet": "+RM15.00",
+   "refunded": false
+  },
+  {
+   "date": "2024 年 12 月 3 日",
+   "items": "Steam 社区市场",
+   "type": "15 市场交易 钱包",
+   "total": "RM0.65 资金",
+   "wallet": "+RM0.65",
+   "refunded": false
+  },
+  {
+   "date": "2024 年 11 月 28 日",
+   "items": "极限竞速：地平线 5 顶级版",
+   "type": "购买 RM5.49 钱包 RM144.01 Touch 'n Go",
+   "total": "RM149.50",
+   "wallet": "-RM5.49",
+   "refunded": false
+  },
+  {
+   "date": "2024 年 11 月 21 日",
+   "items": "Detroit: Become Human 退款",
+   "type": "退款 RM5.49 钱包 RM39.21 Touch 'n Go",
+   "total": "RM44.70",
+   "wallet": "+RM5.49",
+   "refunded": false
+  },
+  {
+   "date": "2024 年 11 月 19 日",
+   "items": "Detroit: Become Human",
+   "type": "购买 RM5.49 钱包 RM39.21 Touch 'n Go",
+   "total": "RM44.70",
+   "wallet": "-RM5.49",
+   "refunded": false
+  },
+  {
+   "date": "2024 年 11 月 19 日",
+   "items": "Battlefield 4™ Premium Edition 退款",
+   "type": "退款 RM5.49 钱包 RM10.41 Touch 'n Go",
+   "total": "RM15.90",
+   "wallet": "+RM5.49",
+   "refunded": false
+  },
+  {
+   "date": "2024 年 11 月 1 日",
+   "items": "Battlefield 4™ Premium Edition",
+   "type": "购买 RM5.49 钱包 RM10.41 Touch 'n Go",
+   "total": "RM15.90",
+   "wallet": "-RM5.49",
+   "refunded": false
+  },
+  {
+   "date": "2024 年 10 月 19 日",
+   "items": "Detroit: Become Human 退款",
+   "type": "退款 RM5.37 钱包 RM39.33 Touch 'n Go",
+   "total": "RM44.70",
+   "wallet": "+RM5.37",
+   "refunded": false
+  },
+  {
+   "date": "2024 年 10 月 19 日",
+   "items": "Steam 社区市场",
+   "type": "市场交易 钱包",
+   "total": "RM0.12 资金",
+   "wallet": "+RM0.12",
+   "refunded": false
+  },
+  {
+   "date": "2024 年 10 月 8 日",
+   "items": "Detroit: Become Human",
+   "type": "购买 RM5.37 钱包 RM39.33 Touch 'n Go",
+   "total": "RM44.70",
+   "wallet": "-RM5.37",
+   "refunded": false
+  },
+  {
+   "date": "2024 年 9 月 14 日",
+   "items": "The Crew 2 - Standard Edition 退款",
+   "type": "退款 钱包资金",
+   "total": "RM3.18",
+   "wallet": "+RM3.18",
+   "refunded": false
+  },
+  {
+   "date": "2024 年 9 月 12 日",
+   "items": "Steam 社区市场",
+   "type": "74 市场交易 钱包",
+   "total": "RM5.72",
+   "wallet": "-RM5.72",
+   "refunded": false
+  },
+  {
+   "date": "2024 年 9 月 12 日",
+   "items": "The Crew 2 - Standard Edition",
+   "type": "购买 钱包",
+   "total": "RM3.18",
+   "wallet": "-RM3.18",
+   "refunded": false
+  },
+  {
+   "date": "2024 年 9 月 11 日",
+   "items": "Steam 社区市场",
+   "type": "27 市场交易 钱包",
+   "total": "RM3.91",
+   "wallet": "-RM3.91",
+   "refunded": false
+  },
+  {
+   "date": "2024 年 9 月 11 日",
+   "items": "已购买 RM15.00 钱包资金",
+   "type": "购买 Touch 'n Go",
+   "total": "RM15.00",
+   "wallet": "+RM15.00",
+   "refunded": false
+  },
+  {
+   "date": "2024 年 8 月 8 日",
+   "items": "黑神话：悟空",
+   "type": "购买 RM0.01 钱包 RM218.99 Touch 'n Go",
+   "total": "RM219.00",
+   "wallet": "-RM0.01",
+   "refunded": false
+  },
+  {
+   "date": "2024 年 7 月 16 日",
+   "items": "Steam 社区市场",
+   "type": "市场交易 钱包",
+   "total": "RM0.19",
+   "wallet": "-RM0.19",
+   "refunded": false
+  },
+  {
+   "date": "2024 年 7 月 16 日",
+   "items": "Steam 社区市场",
+   "type": "市场交易 钱包",
+   "total": "RM0.10 资金",
+   "wallet": "+RM0.10",
+   "refunded": false
+  },
+  {
+   "date": "2024 年 7 月 6 日",
+   "items": "Steam 社区市场",
+   "type": "市场交易 钱包",
+   "total": "RM0.10 资金",
+   "wallet": "+RM0.10",
+   "refunded": false
+  },
+  {
+   "date": "2024 年 7 月 3 日",
+   "items": "Left 4 Dead 2",
+   "type": "购买 Touch 'n Go",
+   "total": "RM2.67",
+   "wallet": "",
+   "refunded": false
+  },
+  {
+   "date": "2024 年 6 月 30 日",
+   "items": "Battlefield™ 1 Revolution",
+   "type": "购买 Touch 'n Go",
+   "total": "RM11.13",
+   "wallet": "",
+   "refunded": false
+  },
+  {
+   "date": "2024 年 6 月 26 日",
+   "items": "极限竞速：地平线 4 终极版",
+   "type": "购买 Touch 'n Go",
+   "total": "RM33.80",
+   "wallet": "",
+   "refunded": false
+  },
+  {
+   "date": "2024 年 5 月 17 日",
+   "items": "赛博朋克 2077",
+   "type": "购买 Touch 'n Go",
+   "total": "RM109.50",
+   "wallet": "",
+   "refunded": false
+  },
+  {
+   "date": "2024 年 5 月 15 日",
+   "items": "Sleeping Dogs: Definitive Edition 退款",
+   "type": "退款 Touch 'n Go",
+   "total": "RM8.40",
+   "wallet": "",
+   "refunded": false
+  },
+  {
+   "date": "2024 年 5 月 14 日",
+   "items": "Sleeping Dogs: Definitive Edition",
+   "type": "购买 Touch 'n Go",
+   "total": "RM8.40",
+   "wallet": "",
+   "refunded": false
+  },
+  {
+   "date": "2024 年 4 月 8 日",
+   "items": "Forza Horizon 4: LEGO® Speed Champions",
+   "type": "购买 Touch 'n Go",
+   "total": "RM39.00",
+   "wallet": "",
+   "refunded": false
+  },
+  {
+   "date": "2024 年 3 月 7 日",
+   "items": "极限竞速：地平线 4 标准版",
+   "type": "购买 Touch 'n Go",
+   "total": "RM31.35",
+   "wallet": "",
+   "refunded": false
+  },
+  {
+   "date": "2023 年 12 月 22 日",
+   "items": "Battlefield™ V Definitive Edition",
+   "type": "购买 Touch 'n Go",
+   "total": "RM12.72",
+   "wallet": "",
+   "refunded": false
+  },
+  {
+   "date": "2023 年 9 月 5 日",
+   "items": "Wallpaper Engine",
+   "type": "购买 Touch 'n Go",
+   "total": "RM10.00",
+   "wallet": "",
+   "refunded": false
+  }
+ ]
+}
