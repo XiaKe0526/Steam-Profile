@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的 Steam 游戏库</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #14181f; --panel: #1c222c; --line: #2a3240; --text: #e6e9ee; --muted: #8b95a5;
+    --accent: #e0a458; --good: #6fbf8b;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 20px 16px 60px; }
+  header { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+  header img { width: 52px; height: 52px; border-radius: 10px; }
+  header h1 { font-size: 20px; margin: 0; }
+  header .sub { color: var(--muted); font-size: 13px; }
+  header button { margin-left: auto; }
+  button, select, input { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font: inherit; }
+  button { cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  .banner { background: #2a2418; border: 1px solid #4a3d22; color: #e8cf9d; padding: 10px 14px; border-radius: 10px; margin-bottom: 16px; font-size: 14px; }
+  .banner.err { background: #2a1a1a; border-color: #553030; color: #f0b3b3; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 18px; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+  .stat b { display: block; font-size: 26px; font-weight: 600; }
+  .stat span { color: var(--muted); font-size: 13px; }
+  .charts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+  @media (max-width: 760px) { .charts { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+  .card h2 { font-size: 14px; margin: 0 0 10px; color: var(--muted); font-weight: 500; }
+  .chartbox { position: relative; height: 260px; }
+  .tools { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .tools input { flex: 1; min-width: 160px; }
+  .row { display: grid; grid-template-columns: 92px 1fr 150px; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+  .row img { width: 92px; height: 43px; object-fit: cover; border-radius: 4px; background: #0e1116; }
+  .name { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .meta { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .tag { display: inline-block; background: #252d3a; border-radius: 4px; padding: 0 6px; margin-right: 4px; font-size: 11px; color: #aab4c4; }
+  .bar { height: 6px; background: #2a3240; border-radius: 3px; overflow: hidden; margin-top: 4px; }
+  .bar i { display: block; height: 100%; background: var(--accent); }
+  .bar i.full { background: var(--good); }
+  .right { font-size: 13px; text-align: right; }
+  .right label { color: var(--muted); font-size: 12px; cursor: pointer; }
+  @media (max-width: 560px) { .row { grid-template-columns: 70px 1fr; } .row img { width: 70px; height: 33px; } .right { grid-column: 1 / -1; text-align: left; } }
+  .more { text-align: center; padding-top: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img id="avatar" alt="" hidden>
+    <div>
+      <h1 id="pname">Steam 游戏库</h1>
+      <div class="sub" id="updated"></div>
+    </div>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+  <div class="stats" id="stats"></div>
+
+  <div class="charts">
+    <div class="card"><h2>按游玩时长的类型分布</h2><div class="chartbox"><canvas id="c1"></canvas></div></div>
+    <div class="card"><h2>按游戏数量的类型排行</h2><div class="chartbox"><canvas id="c2"></canvas></div></div>
+  </div>
+
+  <div class="card">
+    <h2>游戏列表</h2>
+    <div class="tools">
+      <input id="q" placeholder="搜索游戏名">
+      <select id="filter">
+        <option value="all">全部</option>
+        <option value="unplayed">从没玩过</option>
+        <option value="playing">玩过但未通关</option>
+        <option value="done">已通关</option>
+      </select>
+      <select id="sort">
+        <option value="minutes">按时长</option>
+        <option value="last">按最近游玩</option>
+        <option value="pct">按成就进度</option>
+        <option value="name">按名字</option>
+      </select>
+    </div>
+    <div id="list"></div>
+    <div class="more"><button id="more" hidden>显示更多</button></div>
+  </div>
+</div>
+
+<script>
+const TR = { Action:'动作', Adventure:'冒险', RPG:'角色扮演', Strategy:'策略', Simulation:'模拟', Indie:'独立', Casual:'休闲', Sports:'体育', Racing:'竞速', 'Massively Multiplayer':'大型多人' };
+const SKIP = new Set(['Free To Play', 'Free to Play', 'Early Access']);
+const COLORS = ['#e0a458','#6fbf8b','#6a9fd8','#c77d8a','#9b8bd6','#d6c26a','#5fb6b0','#b88a6a','#8a94a3'];
+let DATA = null, charts = {}, shown = 40, manual = {};
+try { manual = JSON.parse(localStorage.getItem('done') || '{}'); } catch {}
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+const hours = (m) => (m / 60).toFixed(m < 600 ? 1 : 0);
+const pct = (g) => (g.ach && g.ach.total > 0 ? g.ach.achieved / g.ach.total : null);
+const isDone = (g) => pct(g) === 1 || !!manual[g.appid];
+const gname = (x) => TR[x] || x;
+
+async function load() {
+  try {
+    const r = await fetch('data/library.json?t=' + Date.now());
+    if (!r.ok) throw new Error('no data');
+    DATA = await r.json();
+    render();
+  } catch {
+    const b = document.getElementById('banner');
+    b.className = 'banner'; b.hidden = false;
+    b.textContent = '还没有数据。到仓库 Actions 页面手动运行一次 Update Steam data。';
+  }
+}
+
+function render() {
+  const d = DATA, games = d.games || [];
+  if (d.profile) {
+    document.getElementById('pname').textContent = d.profile.name;
+    const a = document.getElementById('avatar'); a.src = d.profile.avatar; a.hidden = false;
+  }
+  document.getElementById('updated').textContent = d.updatedAt ? '更新于 ' + new Date(d.updatedAt).toLocaleString() : '加载中…';
+
+  const b = document.getElementById('banner');
+  if (d.error) { b.className = 'banner err'; b.textContent = d.error; b.hidden = false; }
+  else if (d.status === 'loading') {
+    const p = d.progress || {};
+    b.className = 'banner';
+    b.textContent = `正在${d.phase}` + (p.total ? `（${p.done}/${p.total}）` : '') + '，数据会陆续出现。';
+    b.hidden = false;
+  } else b.hidden = true;
+
+  // 统计
+  const played = games.filter((g) => g.minutes > 0);
+  const total = games.reduce((s, g) => s + g.minutes, 0);
+  const withAch = games.filter((g) => pct(g) !== null);
+  const avg = withAch.length ? withAch.reduce((s, g) => s + pct(g), 0) / withAch.length : 0;
+  const stats = [
+    [games.length, '拥有游戏'],
+    [played.length, '玩过的游戏'],
+    [games.length ? Math.round((1 - played.length / games.length) * 100) + '%' : '0%', '积灰比例'],
+    [hours(total), '总游玩小时'],
+    [games.filter(isDone).length, '已通关 / 全成就'],
+    [Math.round(avg * 100) + '%', '平均成就进度'],
+  ];
+  document.getElementById('stats').innerHTML = stats.map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+
+  drawCharts(games);
+  drawList();
+}
+
+function drawCharts(games) {
+  const byHours = {}, byCount = {};
+  for (const g of games) {
+    for (const t of (g.genres || [])) {
+      if (SKIP.has(t)) continue;
+      byCount[t] = (byCount[t] || 0) + 1;
+      if (g.minutes > 0) byHours[t] = (byHours[t] || 0) + g.minutes / 60;
+    }
+  }
+  const top = (o, n) => Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, n);
+  const h = top(byHours, 8);
+  const rest = Object.values(byHours).reduce((s, v) => s + v, 0) - h.reduce((s, x) => s + x[1], 0);
+  if (rest > 0.5) h.push(['其他', rest]);
+  const c = top(byCount, 10);
+
+  for (const k in charts) charts[k].destroy();
+  charts.c1 = new Chart(document.getElementById('c1'), {
+    type: 'doughnut',
+    data: { labels: h.map((x) => gname(x[0])), datasets: [{ data: h.map((x) => +x[1].toFixed(1)), backgroundColor: COLORS, borderWidth: 0 }] },
+    options: { maintainAspectRatio: false, plugins: { legend: { position: 'right', labels: { color: '#c3cad6' } }, tooltip: { callbacks: { label: (i) => ` ${i.label}: ${i.raw} 小时` } } } },
+  });
+  charts.c2 = new Chart(document.getElementById('c2'), {
+    type: 'bar',
+    data: { labels: c.map((x) => gname(x[0])), datasets: [{ data: c.map((x) => x[1]), backgroundColor: '#e0a458', borderRadius: 4 }] },
+    options: { indexAxis: 'y', maintainAspectRatio: false, plugins: { legend: { display: false } },
+      scales: { x: { ticks: { color: '#8b95a5' }, grid: { color: '#2a3240' } }, y: { ticks: { color: '#c3cad6' }, grid: { display: false } } } },
+  });
+}
+
+function drawList() {
+  let games = [...(DATA.games || [])];
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const f = document.getElementById('filter').value;
+  const s = document.getElementById('sort').value;
+  if (q) games = games.filter((g) => g.name.toLowerCase().includes(q));
+  if (f === 'unplayed') games = games.filter((g) => g.minutes === 0);
+  if (f === 'playing') games = games.filter((g) => g.minutes > 0 && !isDone(g));
+  if (f === 'done') games = games.filter(isDone);
+  const sorters = {
+    minutes: (a, b) => b.minutes - a.minutes,
+    last: (a, b) => b.last - a.last,
+    pct: (a, b) => (pct(b) ?? -1) - (pct(a) ?? -1),
+    name: (a, b) => a.name.localeCompare(b.name),
+  };
+  games.sort(sorters[s]);
+
+  document.getElementById('list').innerHTML = games.slice(0, shown).map((g) => {
+    const p = pct(g);
+    const genres = (g.genres || []).filter((x) => !SKIP.has(x)).slice(0, 3).map((x) => `<span class="tag">${esc(gname(x))}</span>`).join('');
+    const last = g.last ? new Date(g.last * 1000).toLocaleDateString() : '—';
+    const achTxt = g.ach ? (g.ach.total ? `成就 ${g.ach.achieved}/${g.ach.total}` : '无成就') : (g.minutes ? '成就读取中' : '未玩');
+    return `<div class="row">
+      <img loading="lazy" src="${g.img}" alt="" onerror="this.style.visibility='hidden'">
+      <div style="min-width:0">
+        <div class="name">${esc(g.name)}</div>
+        <div class="meta">${g.minutes ? hours(g.minutes) + ' 小时' : '没玩过'} · 最近 ${last}</div>
+        <div class="meta">${genres}</div>
+      </div>
+      <div class="right">
+        ${achTxt}${p !== null ? ` · ${Math.round(p * 100)}%` : ''}
+        ${p !== null ? `<div class="bar"><i class="${p === 1 ? 'full' : ''}" style="width:${p * 100}%"></i></div>` : ''}
+        <label><input type="checkbox" data-id="${g.appid}" ${manual[g.appid] ? 'checked' : ''}> 手动标记通关</label>
+      </div>
+    </div>`;
+  }).join('') || '<div class="meta">没有符合条件的游戏</div>';
+  document.getElementById('more').hidden = games.length <= shown;
+}
+
+document.getElementById('list').addEventListener('change', (e) => {
+  const id = e.target.dataset.id;
+  if (!id) return;
+  if (e.target.checked) manual[id] = 1; else delete manual[id];
+  try { localStorage.setItem('done', JSON.stringify(manual)); } catch {}
+  render();
+});
+['q', 'filter', 'sort'].forEach((id) => document.getElementById(id).addEventListener('input', () => { shown = 40; drawList(); }));
+document.getElementById('more').onclick = () => { shown += 40; drawList(); };
+load();
+</script>
+</body>
+</html>
