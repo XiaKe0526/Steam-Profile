@@ -242,6 +242,7 @@ function calcSpend(rows) {
   const out = { buy: 0, refund: 0, count: 0, refundCount: 0, byYear: {} };
   for (const r of rows) {
     const amt = money(r.total), y = year(r.date);
+    if (/钱包资金|钱包充值/.test(r.items)) continue; // 充值钱包不算花费，游戏购买时才算
     if (/退款/.test(r.type)) { out.refund += amt; out.refundCount++; out.byYear[y] = (out.byYear[y] || 0) - amt; }
     else if (/购买/.test(r.type)) { out.buy += amt; out.count++; out.byYear[y] = (out.byYear[y] || 0) + amt; }
   }
