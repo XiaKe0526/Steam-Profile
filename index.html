@@ -61,6 +61,8 @@
   <div id="banner" class="banner" hidden></div>
   <div class="stats" id="stats"></div>
 
+  <div id="spend" class="card" style="margin-bottom:18px" hidden></div>
+
   <div class="charts">
     <div class="card"><h2>按游玩时长的类型分布</h2><div class="chartbox"><canvas id="c1"></canvas></div></div>
     <div class="card"><h2>按游戏数量的类型排行</h2><div class="chartbox"><canvas id="c2"></canvas></div></div>
@@ -136,6 +138,8 @@ function render() {
   const total = games.reduce((s, g) => s + g.minutes, 0);
   const withAch = games.filter((g) => pct(g) !== null);
   const avg = withAch.length ? withAch.reduce((s, g) => s + pct(g), 0) / withAch.length : 0;
+  const priced = games.filter((g) => g.price !== null && g.price !== undefined);
+  const spent = priced.reduce((s, g) => s + g.price, 0);
   const stats = [
     [games.length, '拥有游戏'],
     [played.length, '玩过的游戏'],
@@ -143,8 +147,11 @@ function render() {
     [hours(total), '总游玩小时'],
     [games.filter(isDone).length, '已通关 / 全成就'],
     [Math.round(avg * 100) + '%', '平均成就进度'],
+    [priced.length ? 'RM ' + Math.round(spent).toLocaleString() : '计算中', `库存估值（${priced.length}/${games.length} 已查价）`],
+    [priced.length && total ? 'RM ' + (spent / (total / 60)).toFixed(2) : '—', '平均每小时成本'],
   ];
-  document.getElementById('stats').innerHTML = stats.map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+  document.getElementById('stats').innerHTML = stats.map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('')
+    + '<div class="meta" style="grid-column:1/-1">金额是按 Steam 商店当前原价（马币）估算的，不是实际付款：打折、礼物、捆绑包都没算进去，已下架或免费的游戏按 0 计。</div>';
 
   drawCharts(games);
   drawList();
@@ -205,7 +212,7 @@ function drawList() {
       <img loading="lazy" src="${g.img}" alt="" onerror="this.style.visibility='hidden'">
       <div style="min-width:0">
         <div class="name">${esc(g.name)}</div>
-        <div class="meta">${g.minutes ? hours(g.minutes) + ' 小时' : '没玩过'} · 最近 ${last}</div>
+        <div class="meta">${g.minutes ? hours(g.minutes) + ' 小时' : '没玩过'} · 最近 ${last}${g.price ? ' · RM ' + g.price.toFixed(2) : ''}</div>
         <div class="meta">${genres}</div>
       </div>
       <div class="right">
@@ -227,6 +234,43 @@ document.getElementById('list').addEventListener('change', (e) => {
 });
 ['q', 'filter', 'sort'].forEach((id) => document.getElementById(id).addEventListener('input', () => { shown = 40; drawList(); }));
 document.getElementById('more').onclick = () => { shown += 40; drawList(); };
+
+// ---------- 实际购买记录（可选：data/purchases.json）----------
+function calcSpend(rows) {
+  const money = (s) => parseFloat(String(s || '').replace(/[^\d.]/g, '')) || 0;
+  const year = (s) => { const m = String(s).match(/(\d{4})\D+\d{1,2}\D+\d{1,2}/); return m ? m[1] : '未知'; };
+  const out = { buy: 0, refund: 0, count: 0, refundCount: 0, byYear: {} };
+  for (const r of rows) {
+    const amt = money(r.total), y = year(r.date);
+    if (/退款/.test(r.type)) { out.refund += amt; out.refundCount++; out.byYear[y] = (out.byYear[y] || 0) - amt; }
+    else if (/购买/.test(r.type)) { out.buy += amt; out.count++; out.byYear[y] = (out.byYear[y] || 0) + amt; }
+  }
+  return out;
+}
+async function loadSpend() {
+  try {
+    const r = await fetch('data/purchases.json?t=' + Date.now());
+    if (!r.ok) return;
+    const j = await r.json();
+    const s = calcSpend(j.rows || []);
+    const rm = (n) => 'RM ' + Math.round(n).toLocaleString();
+    const box = document.getElementById('spend');
+    box.hidden = false;
+    box.innerHTML = '<h2>实际购买记录</h2><div class="stats" style="margin-bottom:12px">' +
+      [[rm(s.buy), `总购买（${s.count} 笔）`], [rm(s.refund), `退款（${s.refundCount} 笔）`], [rm(s.buy - s.refund), '净花费']]
+        .map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('') +
+      '</div><div class="chartbox"><canvas id="c3"></canvas></div>' +
+      `<div class="meta" style="margin-top:8px">导出于 ${new Date(j.exportedAt).toLocaleDateString()}。钱包充值、市场交易不计入花费。</div>`;
+    const years = Object.keys(s.byYear).sort();
+    new Chart(document.getElementById('c3'), {
+      type: 'bar',
+      data: { labels: years, datasets: [{ data: years.map((y) => +s.byYear[y].toFixed(2)), backgroundColor: '#6a9fd8', borderRadius: 4 }] },
+      options: { maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: (i) => ' RM ' + i.raw } } },
+        scales: { x: { ticks: { color: '#c3cad6' }, grid: { display: false } }, y: { ticks: { color: '#8b95a5' }, grid: { color: '#2a3240' } } } },
+    });
+  } catch {}
+}
+loadSpend();
 load();
 </script>
 </body>
